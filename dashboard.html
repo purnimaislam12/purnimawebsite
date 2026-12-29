@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard — Purnima Islam SEO Expert</title>
+<style>
+:root{--bg:#f4f7f2;--surface:#fff;--ink:#0d1d15;--muted:#52655a;--line:#d7e0d3;--dark:#0a1f16;--lime:#c9f16f;--green:#0e7a4c;--soft:#e8f8c8;--red:#b8402e}
+@media(prefers-color-scheme:dark){:root{--bg:#08120d;--surface:#0f1e16;--ink:#edf5ec;--muted:#a3b8aa;--line:#233a2d;--soft:#22351a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+header img{width:76px;height:76px;border-radius:20px;object-fit:cover;object-position:center 18%;border:1px solid var(--line)}
+h1{margin:0;font-size:clamp(28px,5vw,42px);letter-spacing:-.02em;line-height:1.05}
+.sub{color:var(--muted);margin:6px 0 0}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card h2{margin:0 0 14px;font-size:19px}
+.big{font-size:46px;font-weight:900;line-height:1;letter-spacing:-.03em}
+.muted{color:var(--muted);font-size:14px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:96px;resize:vertical}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--dark);color:var(--lime);border:1px solid var(--dark);border-radius:12px;padding:12px 18px;font-weight:800;text-decoration:none;cursor:pointer;font:inherit;margin-top:16px}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.links{display:grid;gap:10px}.links a{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);font-weight:750;background:var(--bg)}
+.links a:hover{border-color:var(--green)}
+.notes{display:grid;gap:10px;margin-top:16px}
+.note-item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.note-item b{display:block}.note-item small{color:var(--muted)}
+.note-item p{margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
+.note-item button{margin-top:10px;padding:8px 12px;background:transparent;color:var(--red);border-color:var(--line)}
+.saved{color:var(--green);font-weight:800;font-size:14px;margin-left:10px}
+.wide{grid-column:span 2}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <img src="purnima.jpg" alt="Purnima Islam">
+    <div>
+      <h1>Purnima Islam Dashboard</h1>
+      <p class="sub">Website, Facebook &amp; YouTube SEO Expert — purnima.cv</p>
+    </div>
+    <a class="btn ghost" href="index.html" style="margin-left:auto">View website</a>
+  </header>
+
+  <p class="note"><strong>Please note:</strong> This is a static website, so there is no real backend or login. Dashboard data is saved only in this browser on this device. It will not appear on another phone or computer, and clearing browser data can delete it.</p>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="visitors-title">
+      <h2 id="visitors-title">Visits on this browser</h2>
+      <div class="big" id="visitCount">0</div>
+      <p class="muted">Counted once per browser session when the home page is opened on this device. This is not total website traffic.</p>
+      <p class="muted" id="lastVisit">Last visit: not recorded yet</p>
+      <button class="ghost" id="resetVisits" type="button">Reset count</button>
+    </section>
+
+    <section class="card" aria-labelledby="packages-title">
+      <h2 id="packages-title">Package prices</h2>
+      <p class="muted">Edit and save your working prices here. This does not automatically change the public home page prices.</p>
+      <label for="basicPrice">Basic package (USD)</label>
+      <input id="basicPrice" type="number" min="0" step="1" inputmode="numeric">
+      <label for="standardPrice">Standard package (USD)</label>
+      <input id="standardPrice" type="number" min="0" step="1" inputmode="numeric">
+      <label for="premiumPrice">Premium package (USD)</label>
+      <input id="premiumPrice" type="number" min="0" step="1" inputmode="numeric">
+      <button id="savePrices" type="button">Save prices</button><span class="saved" id="priceSaved" aria-live="polite"></span>
+    </section>
+
+    <section class="card" aria-labelledby="links-title">
+      <h2 id="links-title">Quick links</h2>
+      <div class="links">
+        <a href="https://www.facebook.com/Seoexpertdm2" target="_blank" rel="noopener"><span>Facebook Page</span><span>Open →</span></a>
+        <a href="https://www.youtube.com/@EarthsBeauty24" target="_blank" rel="noopener"><span>Earths Beauty24 YouTube</span><span>Open →</span></a>
+        <a href="https://www.youtube.com/@PurnimaIslam-u1e" target="_blank" rel="noopener"><span>Purnima Cartoon YouTube</span><span>Open →</span></a>
+        <a href="https://www.instagram.com/purnima905268/" target="_blank" rel="noopener"><span>Instagram @purnima905268</span><span>Open →</span></a>
+        <a href="https://www.freelancer.com.bd/u/purnimai6" target="_blank" rel="noopener"><span>Freelancer profile</span><span>Open →</span></a>
+      </div>
+    </section>
+
+    <section class="card wide" aria-labelledby="messages-title">
+      <h2 id="messages-title">Client messages from website</h2>
+      <p class="muted">Messages sent from the purnima.cv contact form on this browser appear here. Gmail notification needs a form service such as Formspree to be connected first; until then, messages are saved in this browser only and will not arrive from a client's own phone or computer.</p>
+      <p><strong id="messageCount">0</strong> <span class="muted">saved message(s)</span></p>
+      <div class="notes" id="messagesList"></div>
+    </section>
+
+    <section class="card wide" aria-labelledby="notes-title">
+      <h2 id="notes-title">Client messages &amp; order notes</h2>
+      <p class="muted">Save a client name, package, message or order note here for your own record.</p>
+      <label for="clientName">Client name</label>
+      <input id="clientName" type="text" autocomplete="off" placeholder="Client name">
+      <label for="clientPackage">Package</label>
+      <select id="clientPackage">
+        <option>Not decided</option>
+        <option>Basic</option>
+        <option>Standard</option>
+        <option>Premium</option>
+        <option>Custom work</option>
+      </select>
+      <label for="clientNote">Message / order note</label>
+      <textarea id="clientNote" placeholder="Write the client message, channel link, deadline or order details"></textarea>
+      <button id="addNote" type="button">Save note</button><span class="saved" id="noteSaved" aria-live="polite"></span>
+      <div class="notes" id="notesList"></div>
+    </section>
+
+    <section class="card" aria-labelledby="services-title">
+      <h2 id="services-title">Services</h2>
+      <p class="muted">Website SEO, Facebook SEO and YouTube SEO.</p>
+      <ul>
+        <li>On-page SEO</li>
+        <li>Off-page SEO</li>
+        <li>Technical SEO</li>
+        <li>Website audit</li>
+        <li>Page audit</li>
+        <li>YouTube audit</li>
+        <li>Keyword research</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function getJSON(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+  function setJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
+
+  function renderVisits(){
+    var n=parseInt(localStorage.getItem('purnima_site_visits')||'0',10);
+    $('visitCount').textContent=isNaN(n)?'0':String(n);
+    var last=localStorage.getItem('purnima_last_visit');
+    $('lastVisit').textContent=last?('Last visit: '+new Date(last).toLocaleString()):'Last visit: not recorded yet';
+  }
+  $('resetVisits').addEventListener('click',function(){
+    localStorage.removeItem('purnima_site_visits');
+    localStorage.removeItem('purnima_last_visit');
+    sessionStorage.removeItem('purnima_visit_counted');
+    renderVisits();
+  });
+
+  var prices=getJSON('purnima_package_prices',{basic:30,standard:60,premium:100});
+  $('basicPrice').value=prices.basic;
+  $('standardPrice').value=prices.standard;
+  $('premiumPrice').value=prices.premium;
+  $('savePrices').addEventListener('click',function(){
+    prices={
+      basic:Math.max(0,parseInt($('basicPrice').value||'0',10)||0),
+      standard:Math.max(0,parseInt($('standardPrice').value||'0',10)||0),
+      premium:Math.max(0,parseInt($('premiumPrice').value||'0',10)||0)
+    };
+    setJSON('purnima_package_prices',prices);
+    $('priceSaved').textContent='Saved';
+    setTimeout(function(){$('priceSaved').textContent=''},2500);
+  });
+
+  var notes=getJSON('purnima_client_notes',[]);
+  function renderNotes(){
+    var list=$('notesList'); list.innerHTML='';
+    if(!notes.length){list.innerHTML='<p class="muted">No notes saved yet.</p>';return;}
+    notes.forEach(function(note,index){
+      var item=document.createElement('article'); item.className='note-item';
+      var title=document.createElement('b'); title.textContent=note.name||'Unnamed client';
+      var meta=document.createElement('small'); meta.textContent=(note.package||'Not decided')+' · '+new Date(note.createdAt).toLocaleString();
+      var body=document.createElement('p'); body.textContent=note.text||'';
+      var del=document.createElement('button'); del.type='button'; del.textContent='Delete note';
+      del.addEventListener('click',function(){notes.splice(index,1);setJSON('purnima_client_notes',notes);renderNotes();});
+      item.appendChild(title); item.appendChild(meta); item.appendChild(body); item.appendChild(del);
+      list.appendChild(item);
+    });
+  }
+  $('addNote').addEventListener('click',function(){
+    var text=$('clientNote').value.trim();
+    if(!text){$('noteSaved').textContent='Write a note first';return;}
+    notes.unshift({name:$('clientName').value.trim(),package:$('clientPackage').value,text:text,createdAt:new Date().toISOString()});
+    setJSON('purnima_client_notes',notes);
+    $('clientName').value=''; $('clientNote').value=''; $('clientPackage').value='Not decided';
+    $('noteSaved').textContent='Saved';
+    setTimeout(function(){$('noteSaved').textContent=''},2500);
+    renderNotes();
+  });
+
+
+  var messages=getJSON('purnima_client_messages',[]);
+  function renderMessages(){
+    $('messageCount').textContent=String(messages.length);
+    var list=$('messagesList'); list.innerHTML='';
+    if(!messages.length){list.innerHTML='<p class="muted">No website messages saved yet.</p>';return;}
+    messages.forEach(function(msg,index){
+      var item=document.createElement('article'); item.className='note-item';
+      var title=document.createElement('b'); title.textContent=msg.name||'Unnamed client';
+      var meta=document.createElement('small');
+      meta.textContent=(msg.service||'General message')+' · '+(msg.email||'No email')+' · '+new Date(msg.createdAt).toLocaleString();
+      var body=document.createElement('p'); body.textContent=msg.message||'';
+      var del=document.createElement('button'); del.type='button'; del.textContent='Delete message';
+      del.addEventListener('click',function(){messages.splice(index,1);setJSON('purnima_client_messages',messages);renderMessages();});
+      item.appendChild(title); item.appendChild(meta); item.appendChild(body); item.appendChild(del);
+      list.appendChild(item);
+    });
+  }
+  renderVisits();
+  renderNotes();
+  renderMessages();
+})();
+</script>
+</body>
+</html>
